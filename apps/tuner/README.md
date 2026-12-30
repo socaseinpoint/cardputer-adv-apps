@@ -4,7 +4,7 @@ Guitar tuner and metronome for the M5Stack Cardputer ADV, using the built-in mic
 
 * Pitch detection is **YIN** (cumulative mean normalised difference with parabolic interpolation), not a bare FFT peak. 16 kHz mic, 1536-sample window, 70 Hz to 1 kHz.
 * Big note name, string number, frequency and a cents scale with a needle. The needle and note turn orange when within 3 cents.
-* Tunings: Standard, Drop D, DADGAD, Open G, Open D, Half-step down, plus up to 4 custom tunings saved in NVS.
+* Tunings: Standard, Drop D, DADGAD, Open G, Open D, Half-step down, Open E, plus up to 4 custom tunings saved in NVS.
 * A4 calibration 432 to 446 Hz, saved in NVS.
 * Metronome: BPM from the keyboard, tap tempo on BtnA, accent on the first beat, 1 to 8 beats per bar.
 
@@ -48,4 +48,4 @@ DSP and music logic is in `lib/tunerdsp/tuner_dsp.h` (no Arduino dependencies). 
 
 ## Setup notes
 
-If the tuner reacts to room noise or does not react to a quiet string, change the gate with `[` / `]` (saved). Settings live in NVS namespace `tuner`.
+If the tuner reacts to room noise or does not react to a quiet string, change the gate with `[` / `]` (saved). Settings live in NVS namespace `tuner`. If you had selected a custom tuning before Open E was added, use the left/right keys to reselect it; the new preset shifts custom tuning indices by one.

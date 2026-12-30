@@ -103,6 +103,20 @@ void test_tunings_and_parse() {
   for (int i = 0; i < 6; i++) TEST_ASSERT_EQUAL_INT(BUILTIN[0].midi[i] - 1, BUILTIN[5].midi[i]);
 }
 
+void test_open_e_tuning() {
+  TEST_ASSERT_EQUAL_INT(7, N_BUILTIN);
+  const Tuning& openE = BUILTIN[N_BUILTIN - 1];
+  TEST_ASSERT_EQUAL_STRING("OPEN E", openE.name);
+  TEST_ASSERT_EQUAL_INT(6, openE.n);
+  const int expected[6] = {40, 47, 52, 56, 59, 64};
+  for (int i = 0; i < 6; i++) {
+    TEST_ASSERT_EQUAL_INT(expected[i], openE.midi[i]);
+    Reading r = nearestString(midiFreq(expected[i], 440), openE.midi, openE.n, 440);
+    TEST_ASSERT_EQUAL_INT(i, r.idx);
+    TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.0f, r.cents);
+  }
+}
+
 void test_metronome_no_drift() {
   Metro m; m.setBpm(120); m.beats = 4; m.start(0);
   int clicks = 0, accents = 0; double last = -1, maxJit = 0;
@@ -135,6 +149,7 @@ int main() {
   RUN_TEST(test_silence_and_noise_rejected);
   RUN_TEST(test_a4_calibration);
   RUN_TEST(test_tunings_and_parse);
+  RUN_TEST(test_open_e_tuning);
   RUN_TEST(test_metronome_no_drift);
   RUN_TEST(test_tap_tempo);
   return UNITY_END();

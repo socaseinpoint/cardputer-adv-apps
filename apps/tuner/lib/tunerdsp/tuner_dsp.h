@@ -116,8 +116,9 @@ static const Tuning BUILTIN[] = {
   {"OPEN G",    6, {38, 43, 50, 55, 59, 62}},
   {"OPEN D",    6, {38, 45, 50, 54, 57, 62}},
   {"HALF DOWN", 6, {39, 44, 49, 54, 58, 63}},
+  {"OPEN E",    6, {40, 47, 52, 56, 59, 64}},
 };
-static const int N_BUILTIN = 6;
+static const int N_BUILTIN = sizeof(BUILTIN) / sizeof(BUILTIN[0]);
 
 struct Reading { int idx; int midi; float target; float cents; };  // idx = string number from the low one (0-based)
 
