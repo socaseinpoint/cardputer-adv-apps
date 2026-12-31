@@ -4,6 +4,7 @@ A pet to raise on the M5Stack Cardputer ADV. The loop: **play a mini-game, get X
 spend coins in the shop, play harder games, evolve, be reborn with a permanent bonus, repeat.**
 The bottom line of every screen says what to press.
 
+![Card Critter](../../site/screens/card-critter.png)
 ## The loop
 
 * **Home**: the pet, three needs (hunger, mood, energy) and a level/XP bar. `ENTER` or BtnA opens the game list.

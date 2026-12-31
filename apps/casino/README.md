@@ -4,6 +4,8 @@ An arcade of seven gambling games for the M5Stack Cardputer ADV. **Play money on
 
 One wallet for all games, saved in NVS (namespace `casino`): start 1000 coins, bet 1..100. Menu and texts in Russian or English (**L**). Statistics: peak balance, biggest win, rounds played, bonuses taken.
 
+
+![Casino](../../site/screens/casino.png)
 | Game | Rules | RTP |
 |---|---|---|
 | Slots | 3 reels, 5 lines, 777 = x500 (the table from `apps/slots`; the bet is split over 5 lines) | 93.9% (exact) |
